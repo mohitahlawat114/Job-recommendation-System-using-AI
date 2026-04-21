@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Recommender</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>AI Job Recommendation Portal</h1>
+            <nav>
+                <a href="/">Upload CV</a>
+                <a href="/jobs/">Job Listings</a>
+                <a href="/admin/">Admin</a>
+                <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode">
+                    Dark Mode
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/app.js"></script>
+</body>
+</html>

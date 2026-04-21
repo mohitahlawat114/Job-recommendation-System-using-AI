@@ -1,0 +1,56 @@
+{% extends "recommender/base.html" %}
+
+{% block content %}
+<section class="card hero-card">
+    <h2>Upload Candidate CV</h2>
+    <p class="subtle-text">Upload resume and profile context to get AI-powered job recommendations.</p>
+    <div class="chip-row">
+        <span class="chip">AI Matching</span>
+        <span class="chip">Context Scoring</span>
+        <span class="chip">Top Ranked Jobs</span>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form-grid" id="cv-upload-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" id="generate-btn">
+            <span class="btn-label">Generate Recommendations</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+        <p class="loading-hint" id="loading-hint">Analyzing CV and generating recommendations...</p>
+    </form>
+</section>
+
+<section class="two-col">
+    <div class="card">
+        <h3>Recent Candidates</h3>
+        <ul class="pretty-list">
+            {% for candidate in candidates %}
+                <li>
+                    <div>
+                        <strong>{{ candidate.full_name }}</strong>
+                        <small>{{ candidate.preferred_roles|default:"No preferred role" }}</small>
+                    </div>
+                    <a href="/recommendations/{{ candidate.id }}/" class="action-link">View</a>
+                </li>
+            {% empty %}
+                <li>No candidates uploaded yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Recent Jobs</h3>
+        <ul class="pretty-list">
+            {% for job in latest_jobs %}
+                <li>
+                    <div>
+                        <strong>{{ job.title }}</strong>
+                        <small>{{ job.company }} - {{ job.location }}</small>
+                    </div>
+                </li>
+            {% empty %}
+                <li>No jobs available yet. Seed jobs first.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

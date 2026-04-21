@@ -1,0 +1,31 @@
+{% extends "recommender/base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Recommendations for {{ candidate.full_name }}</h2>
+    <div class="meta-grid">
+        <div class="meta-item"><span>Email</span><strong>{{ candidate.email }}</strong></div>
+        <div class="meta-item"><span>Experience</span><strong>{{ candidate.years_experience }} year(s)</strong></div>
+        <div class="meta-item"><span>Preferred Role</span><strong>{{ candidate.preferred_roles|default:"N/A" }}</strong></div>
+        <div class="meta-item"><span>Preferred Location</span><strong>{{ candidate.preferred_location|default:"N/A" }}</strong></div>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Top Matching Jobs</h3>
+    <div class="recommendations">
+        {% for rec in recommendations %}
+            <article class="job-item">
+                <h4>{{ rec.job.title }} - {{ rec.job.company }}</h4>
+                <p><span class="score-badge">Match Score: {{ rec.score }} / 1.0</span></p>
+                <p>{{ rec.job.description }}</p>
+                <p><strong>Skills:</strong> {{ rec.job.required_skills }}</p>
+                <p><strong>Location:</strong> {{ rec.job.location }} | <strong>Type:</strong> {{ rec.job.employment_type }}</p>
+                <p><strong>Match Reason:</strong> {{ rec.reason }}</p>
+            </article>
+        {% empty %}
+            <p>No active jobs found to recommend.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
